@@ -1,11 +1,9 @@
-require('dotenv').config();
-const fs = require('fs');
 const path = require('path');
 const { parseMD } = require('../../freeCodeCamp/tools/challenge-md-parser/mdx');
 const { getOutputFromCommand } = require('./utils');
 
 // Execute this script from the root folder of the fcc repo master branch
-const curriculumSection = 'curriculum/challenges/english/01-responsive-web-design';
+const curriculumSection = 'curriculum/challenges/english';
 
 (async function () {
 
@@ -35,14 +33,21 @@ const curriculumSection = 'curriculum/challenges/english/01-responsive-web-desig
             }
           }
           if (nonMatchingTests.length) {
-            console.log(fileToParse);
-            console.log(JSON.stringify(nonMatchingTests, null, 2));
-            console.log('---------------------------\n');
+            console.log('**' + filepath + '**  ');
+            console.log('The following tests do not match:\\');
+            for (let i = 0; i < nonMatchingTests.length; i++) {
+              console.log('**Test No. ' + (i + 1) + '**  ');
+              console.log('**English:**');
+              console.log('```js\n' + nonMatchingTests[0].english + '\n```');
+              console.log('**Chinese:**');
+              console.log('```js\n' + nonMatchingTests[0].chinese + '\n```');
+            }
+            console.log('----');
           }
         } else {
-          console.log(fileToParse);
-          console.log(`# of English Tests: ${englishTests.length} | # of Chinese Tests: ${chineseTests.length}`);
-          console.log('---------------------------\n');
+          console.log('**' + filepath + '**  \\');
+          console.log(`Num English Tests: ${englishTests.length} | Num Chinese Tests: ${chineseTests.length}`);
+          console.log('----');
         }
         
       }
