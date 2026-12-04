@@ -87,7 +87,7 @@ ${comment}
 \`\`\`
 ${files.reduce((files, file) => {
   const fileName = file.split('/').slice(-1)[0];
-  files += `- [${fileName}](https://github.com/freeCodeCamp/freeCodeCamp/tree/master/${file})\n`;
+  files += `- [${fileName}](https://github.com/freeCodeCamp/freeCodeCamp/tree/main/${file})\n`;
   return files;
 }, '\n')}
 

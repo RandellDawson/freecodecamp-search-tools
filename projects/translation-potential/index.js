@@ -10,7 +10,7 @@ const {
   findIssues
 } = require('./utils');
 
-// Execute this script from the root folder of the fcc repo master branch
+// Execute this script from the root folder of the fcc repo main branch
 const curriculumSection = process.env.CURRICULUM_SECTION_PATH;
 const fromDate = process.env.FROM_DATE;
 const baseFilePath = process.env.BASE_FILE_PATH;
@@ -44,8 +44,8 @@ const FIND_EARLIEST_COMMIT_CMD = `git -C ${pathToFccRepo} log --pretty=format:"%
 
         const issuesFound = await findIssues(oldParsed, newParsed, newMdxParsed, newChineseMdxParsed);
 
-        const baseEnglishRawUrl = 'https://raw.githubusercontent.com/freeCodeCamp/freeCodeCamp/master/';
-        const baseEditUrl = 'https://github.com/freeCodeCamp/freeCodeCamp/edit/master/';
+        const baseEnglishRawUrl = 'https://raw.githubusercontent.com/freeCodeCamp/freeCodeCamp/main/';
+        const baseEditUrl = 'https://github.com/freeCodeCamp/freeCodeCamp/edit/main/';
         if (issuesFound) {
           const { data: { title: challengeTitle } } = matter(newContent);
           const englishLink = `[View English](${baseEnglishRawUrl + filepath})`;

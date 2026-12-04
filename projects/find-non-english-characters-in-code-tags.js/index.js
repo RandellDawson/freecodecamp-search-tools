@@ -31,7 +31,7 @@ walkDir(`D:/Coding/fcc/${baseCurriculumPath}${nonEnglishLanguage}/${curriculumSe
     return results;
   }, []);
 
-    const baseGitHubUrl = 'https://github.com/freeCodeCamp/freeCodeCamp/blob/master/';
+    const baseGitHubUrl = 'https://github.com/freeCodeCamp/freeCodeCamp/blob/main/';
     const challengeLink = `[${challengeTitle}](${baseGitHubUrl + repoFilePath})`;
   if (textsWithNonEnglishChars.length) {
     challengesWithProblems.push({ challengeTitle, textsWithNonEnglishChars});
